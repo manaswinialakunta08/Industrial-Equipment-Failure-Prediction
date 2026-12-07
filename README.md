@@ -60,37 +60,6 @@ The objective of this project is to build an end-to-end predictive maintenance a
 - **Machine Variant Benchmarks:** Pre-configured telemetry profiles for Variants L, M, and H with quick-load capabilities into the prediction form.
 - **Offline Model Validation View:** Displays held-out test-set metrics, an interactive $2 \times 2$ confusion matrix, and a performance chart.
 
----
-
-## Application Screenshots
-
-### 1. Sensor Telemetry Input Form
-The primary inference interface showing the six physical parameters, quick-load sample presets, and the live FastAPI connection badge.
-
-![Failure Prediction Interface](screenshots/failure-prediction.png)
-
----
-
-### 2. Failure Risk Assessment Result
-Visual diagnostic card generated after running inference on a high-risk sample, showing a **73.0%** failure score exceeding the **45% (0.45)** decision cutoff.
-
-![Failure Risk Result](screenshots/failure-risk-result.png)
-
----
-
-### 3. Prediction Session History
-Tabular history tracking inference runs during the active browser session, featuring status filters, variant filters, search, and CSV export.
-
-![Prediction History](screenshots/prediction-history.png)
-
----
-
-### 4. Held-Out Model Validation Performance
-Offline test-set evaluation results on 2,000 independent samples, displaying accuracy, recall, precision, F1-score, and the confusion matrix.
-
-![Model Performance](screenshots/model-performance.png)
-
----
 
 ## System Architecture
 
