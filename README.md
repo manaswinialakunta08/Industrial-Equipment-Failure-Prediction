@@ -15,7 +15,6 @@ An end-to-end predictive maintenance system that processes machine sensor teleme
 
 - [Project Overview](#project-overview)
 - [Key Features](#key-features)
-- [Application Screenshots](#application-screenshots)
 - [System Architecture](#system-architecture)
 - [Technology Stack](#technology-stack)
 - [Dataset and Features](#dataset-and-features)
