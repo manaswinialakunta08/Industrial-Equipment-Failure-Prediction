@@ -1,42 +1,65 @@
 /**
- * Utility formatters for sensor data and model outputs
+ * Utility formatters for sensor readings and machine health results.
  */
 
 export function formatPercentage(ratio) {
-  if (ratio === null || ratio === undefined || isNaN(ratio)) return '0.0%';
+  if (ratio === null || ratio === undefined || Number.isNaN(Number(ratio))) {
+    return '--';
+  }
   return `${(Number(ratio) * 100).toFixed(1)}%`;
 }
 
-export function formatScore(ratio) {
-  if (ratio === null || ratio === undefined || isNaN(ratio)) return '0.0000';
-  return Number(ratio).toFixed(4);
+export function formatTempC(tempK) {
+  if (tempK === null || tempK === undefined || tempK === '' || Number.isNaN(Number(tempK))) {
+    return null;
+  }
+  return `${(Number(tempK) - 273.15).toFixed(1)} °C`;
 }
 
-export function formatTempK(tempK) {
-  if (tempK === null || tempK === undefined || isNaN(tempK)) return '--';
-  const c = (tempK - 273.15).toFixed(1);
-  return `${tempK} K (${c} °C)`;
-}
-
-export function formatDateTime(isoOrDate) {
+export function formatCheckDate(isoOrDate) {
   if (!isoOrDate) return '--';
   const d = new Date(isoOrDate);
-  if (isNaN(d.getTime())) return String(isoOrDate);
-  return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }) +
+  if (Number.isNaN(d.getTime())) return String(isoOrDate);
+  return d.toLocaleDateString([], {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  }) +
     ' · ' +
-    d.toLocaleDateString([], { month: 'short', day: 'numeric' });
+    d.toLocaleTimeString([], {
+      hour: '2-digit',
+      minute: '2-digit',
+    });
 }
 
-export function getMachineTypeName(type) {
+export function getMachineTypeLabel(type) {
   switch (type) {
     case 'L':
-      return 'Low (50% of production / Light Duty)';
+      return 'Light Duty (Type L)';
     case 'M':
-      return 'Medium (30% of production / Standard Duty)';
+      return 'Standard Duty (Type M)';
     case 'H':
-      return 'High (20% of production / Heavy Duty)';
+      return 'Heavy Duty (Type H)';
     default:
-      return type;
+      return type ? `Type ${type}` : 'Unknown';
   }
 }
 
+export function getHealthTier(isRisk, probability) {
+  if (!isRisk) return 'good';
+  if (typeof probability === 'number' && probability >= 0.7) return 'high';
+  return 'attention';
+}
+
+export function getMachineTypeShort(type) {
+  switch (type) {
+    case 'L':
+      return 'Light Duty (L)';
+    case 'M':
+      return 'Standard Duty (M)';
+    case 'H':
+      return 'Heavy Duty (H)';
+    default:
+      return type ? `Type ${type}` : '--';
+  }
+}

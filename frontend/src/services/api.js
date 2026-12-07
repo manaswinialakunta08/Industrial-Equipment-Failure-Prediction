@@ -93,7 +93,7 @@ export async function predictFailure(sensorData) {
       },
       body: JSON.stringify(payload),
     });
-  } catch (networkError) {
+  } catch {
     const err = new Error(
       `Failed to connect to backend at ${API_BASE_URL}. Ensure FastAPI is running on port 8000.`
     );

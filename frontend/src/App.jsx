@@ -1,11 +1,8 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { Layout } from './components/layout/Layout';
-import { OverviewPage } from './pages/OverviewPage';
-import { PredictionPage } from './pages/PredictionPage';
-import { MachineMonitoringPage } from './pages/MachineMonitoringPage';
-import { PredictionHistoryPage } from './pages/PredictionHistoryPage';
-import { ModelPerformancePage } from './pages/ModelPerformancePage';
-import { AboutPage } from './pages/AboutPage';
+import { Navbar } from './components/layout/Navbar';
+import { HomePage } from './pages/HomePage';
+import { DashboardPage } from './pages/DashboardPage';
+import { CheckHealthPage } from './pages/CheckHealthPage';
 import { checkBackendHealth } from './services/api';
 import {
   getSessionHistory,
@@ -13,51 +10,19 @@ import {
   clearSessionHistory,
 } from './utils/storage';
 
-const PAGE_METADATA = {
-  overview: {
-    title: 'Equipment Health Overview',
-    description: 'Current session inference metrics, health status, and recent activity.',
-  },
-  prediction: {
-    title: 'Failure Risk Prediction',
-    description: 'Interactive telemetry input with live Extra Trees ML inference.',
-  },
-  monitoring: {
-    title: 'Machine Profiles & Monitoring',
-    description: 'Equipment variant benchmarks and manual telemetry inspection.',
-  },
-  history: {
-    title: 'Prediction Session History',
-    description: 'Complete log of telemetry submissions and model scores for this browser session.',
-  },
-  performance: {
-    title: 'Model Validation Performance',
-    description: 'Verified offline holdout test-set results and confusion matrix analysis.',
-  },
-  about: {
-    title: 'About the System',
-    description: 'System architecture, AI4I dataset, model selection, and production readiness.',
-  },
-};
-
 export default function App() {
-  const [activePage, setActivePage] = useState('overview');
-  const [history, setHistory] = useState([]);
+  const [activePage, setActivePage] = useState('home');
+  const [returnPage, setReturnPage] = useState('home');
+  const [history, setHistory] = useState(() => getSessionHistory());
   const [prefillValues, setPrefillValues] = useState(null);
+  const [prefillVersion, setPrefillVersion] = useState(0);
   const [backendStatus, setBackendStatus] = useState({
     isOnline: false,
     checking: true,
     error: null,
   });
 
-  // Load session history on mount
-  useEffect(() => {
-    const stored = getSessionHistory();
-    setHistory(stored);
-  }, []);
-
-  // Check backend connectivity
-  const verifyBackend = useCallback(async () => {
+  const refreshBackend = useCallback(async () => {
     setBackendStatus((prev) => ({ ...prev, checking: true }));
     const result = await checkBackendHealth();
     setBackendStatus({
@@ -68,82 +33,115 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    verifyBackend();
-    // Re-check periodically every 30 seconds
-    const interval = setInterval(verifyBackend, 30000);
-    return () => clearInterval(interval);
-  }, [verifyBackend]);
+    let active = true;
 
-  // Handle successful prediction from PredictionPage
+    const runHealthCheck = async () => {
+      const result = await checkBackendHealth();
+      if (!active) return;
+      setBackendStatus({
+        isOnline: result.ok,
+        checking: false,
+        error: result.error || null,
+      });
+    };
+
+    runHealthCheck();
+    const interval = setInterval(runHealthCheck, 30000);
+    return () => {
+      active = false;
+      clearInterval(interval);
+    };
+  }, []);
+
+  const handleNavigate = (pageId) => {
+    if (pageId === 'check' && activePage !== 'check') {
+      setReturnPage(activePage);
+    }
+    setActivePage(pageId);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleStartCheck = (fromPage) => {
+    setReturnPage(fromPage || activePage);
+    setPrefillValues(null);
+    setPrefillVersion((v) => v + 1);
+    setActivePage('check');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handlePredictionComplete = (entry) => {
     const updated = addPredictionToHistory(entry);
     setHistory(updated);
   };
 
-  // Prefill and route to prediction page
-  const handlePrefillAndPredict = (values) => {
+  const handleRecheckMachine = (values) => {
+    setReturnPage('dashboard');
     setPrefillValues(values);
-    setActivePage('prediction');
+    setPrefillVersion((v) => v + 1);
+    setActivePage('check');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // Clear history
+  const handleClearPrefill = () => {
+    setPrefillValues(null);
+  };
+
   const handleClearHistory = () => {
     clearSessionHistory();
     setHistory([]);
   };
 
-  const meta = PAGE_METADATA[activePage] || PAGE_METADATA.overview;
+  const latestCheck = history.length > 0 ? history[0] : null;
 
   return (
-    <Layout
-      activePage={activePage}
-      onNavigate={(pageId) => {
-        setActivePage(pageId);
-      }}
-      pageTitle={meta.title}
-      pageDescription={meta.description}
-      backendStatus={backendStatus}
-      onCheckBackend={verifyBackend}
-      onQuickPredict={() => {
-        setPrefillValues(null);
-        setActivePage('prediction');
-      }}
-    >
-      {activePage === 'overview' && (
-        <OverviewPage
-          history={history}
-          onNavigateToPrediction={() => setActivePage('prediction')}
-          onPrefillAndPredict={handlePrefillAndPredict}
-        />
-      )}
+    <div className="relative min-h-screen bg-[#F8F9F7] text-[#1E292B] flex flex-col overflow-x-hidden">
+      {/* Subtle Ambient Background Orbs */}
+      <div aria-hidden="true" className="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div className="absolute -top-40 left-1/4 w-[32rem] h-[32rem] rounded-full bg-sage-100/45 blur-3xl" />
+        <div className="absolute top-1/3 -right-32 w-[28rem] h-[28rem] rounded-full bg-tealcalm-100/40 blur-3xl" />
+        <div className="absolute -bottom-32 -left-24 w-[26rem] h-[26rem] rounded-full bg-mistblue-100/40 blur-3xl" />
+      </div>
 
-      {activePage === 'prediction' && (
-        <PredictionPage
-          onPredictionComplete={handlePredictionComplete}
-          prefillValues={prefillValues}
-          backendStatus={backendStatus}
-        />
-      )}
+      {/* Floating Minimal Navigation */}
+      <Navbar
+        activePage={activePage}
+        onNavigate={handleNavigate}
+        backendStatus={backendStatus}
+        onRefreshBackend={refreshBackend}
+      />
 
-      {activePage === 'monitoring' && (
-        <MachineMonitoringPage
-          history={history}
-          onPrefillAndPredict={handlePrefillAndPredict}
-        />
-      )}
+      {/* Main Content */}
+      <main className="relative z-10 flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-16">
+        {activePage === 'home' && (
+          <HomePage
+            latestCheck={latestCheck}
+            backendStatus={backendStatus}
+            onNavigateToCheck={() => handleStartCheck('home')}
+            onNavigateToDashboard={() => handleNavigate('dashboard')}
+          />
+        )}
 
-      {activePage === 'history' && (
-        <PredictionHistoryPage
-          history={history}
-          onClearHistory={handleClearHistory}
-          onNavigateToPrediction={() => setActivePage('prediction')}
-          onPrefillAndPredict={handlePrefillAndPredict}
-        />
-      )}
+        {activePage === 'dashboard' && (
+          <DashboardPage
+            history={history}
+            backendStatus={backendStatus}
+            onNavigateToCheck={() => handleStartCheck('dashboard')}
+            onRecheckMachine={handleRecheckMachine}
+            onClearHistory={handleClearHistory}
+          />
+        )}
 
-      {activePage === 'performance' && <ModelPerformancePage />}
-
-      {activePage === 'about' && <AboutPage />}
-    </Layout>
+        {activePage === 'check' && (
+          <CheckHealthPage
+            onPredictionComplete={handlePredictionComplete}
+            prefillValues={prefillValues}
+            prefillVersion={prefillVersion}
+            onClearPrefill={handleClearPrefill}
+            onBack={() => handleNavigate(returnPage)}
+            backLabel={returnPage === 'dashboard' ? 'Back to Dashboard' : 'Back to Home'}
+          />
+        )}
+      </main>
+    </div>
   );
 }

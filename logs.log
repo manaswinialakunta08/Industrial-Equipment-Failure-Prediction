@@ -1606,3 +1606,213 @@ Alternately, you can install this by running `pip install pycaret[models]`
 2026-10-13 12:09:17,232:INFO:Preloading libraries
 2026-10-13 12:09:17,233:INFO:Set up data.
 2026-10-13 12:09:17,236:INFO:Set up index.
+2026-12-07 15:46:32,064:WARNING:
+'cuml' is a soft dependency and not included in the pycaret installation. Please run: `pip install cuml` to install.
+2026-12-07 15:46:32,071:WARNING:
+'cuml' is a soft dependency and not included in the pycaret installation. Please run: `pip install cuml` to install.
+2026-12-07 15:46:32,072:WARNING:
+'cuml' is a soft dependency and not included in the pycaret installation. Please run: `pip install cuml` to install.
+2026-12-07 15:46:32,072:WARNING:
+'cuml' is a soft dependency and not included in the pycaret installation. Please run: `pip install cuml` to install.
+2026-12-07 15:46:33,655:INFO:Initializing load_model()
+2026-12-07 15:46:33,655:INFO:load_model(model_name=C:\Users\ASUS\OneDrive\Desktop\Industrial-Equipment-Failure-Prediction\models\final_extra_trees_threshold_045, platform=None, authentication=None, verbose=True)
+2026-12-07 15:46:33,720:WARNING:C:\Users\ASUS\OneDrive\Desktop\Industrial-Equipment-Failure-Prediction\.venv311\Lib\site-packages\_distutils_hack\__init__.py:33: UserWarning: Setuptools is replacing distutils.
+  warnings.warn("Setuptools is replacing distutils.")
+
+2026-12-07 15:46:33,759:WARNING:C:\Users\ASUS\OneDrive\Desktop\Industrial-Equipment-Failure-Prediction\.venv311\Lib\site-packages\pycaret\internal\pipeline.py:148: UserWarning: Version mismatch:
+current: {'deps_info': {'pip': '26.3', 'setuptools': '65.5.0', 'pycaret': '3.3.2', 'IPython': '9.17.1', 'ipywidgets': '8.1.9', 'tqdm': '4.70.1', 'numpy': '1.26.4', 'pandas': '2.1.4', 'jinja2': '3.1.6', 'scipy': '1.11.4', 'joblib': '1.3.2', 'sklearn': '1.4.2', 'pyod': '3.4.0', 'imblearn': '0.14.2', 'category_encoders': '2.7.0', 'lightgbm': '4.7.0', 'numba': '0.68.0', 'requests': '2.34.2', 'matplotlib': '3.7.5', 'scikitplot': '0.3.7', 'yellowbrick': '1.5', 'plotly': '6.9.0', 'plotly-resampler': 'Not installed', 'kaleido': '1.5.0', 'schemdraw': '0.15', 'statsmodels': '0.15.0', 'sktime': '0.26.0', 'tbats': '1.1.3', 'pmdarima': '2.0.4', 'psutil': '7.2.2', 'markupsafe': '3.0.4', 'pickle5': 'Not installed', 'cloudpickle': '3.1.2', 'deprecation': '2.1.0', 'xxhash': '4.0.1', 'wurlitzer': 'Not installed'}, 'python': {'version': '3.11.9', 'machine': 'AMD64'}}
+pickle: {'deps_info': {'pip': '26.2.1', 'setuptools': '65.5.0', 'pycaret': '3.3.2', 'IPython': '9.17.1', 'ipywidgets': '8.1.9', 'tqdm': '4.70.1', 'numpy': '1.26.4', 'pandas': '2.1.4', 'jinja2': '3.1.6', 'scipy': '1.11.4', 'joblib': '1.3.2', 'sklearn': '1.4.2', 'pyod': '3.4.0', 'imblearn': '0.14.2', 'category_encoders': '2.7.0', 'lightgbm': '4.7.0', 'numba': '0.68.0', 'requests': '2.34.2', 'matplotlib': '3.7.5', 'scikitplot': '0.3.7', 'yellowbrick': '1.5', 'plotly': '6.9.0', 'plotly-resampler': 'Not installed', 'kaleido': '1.5.0', 'schemdraw': '0.15', 'statsmodels': '0.15.0', 'sktime': '0.26.0', 'tbats': '1.1.3', 'pmdarima': '2.0.4', 'psutil': '7.2.2', 'markupsafe': '3.0.4', 'pickle5': 'Not installed', 'cloudpickle': '3.1.2', 'deprecation': '2.1.0', 'xxhash': '4.0.1', 'wurlitzer': 'Not installed'}, 'python': {'version': '3.11.9', 'machine': 'AMD64'}}
+  warnings.warn(
+
+2026-12-07 15:46:33,925:INFO:Initializing predict_model()
+2026-12-07 15:46:33,926:INFO:predict_model(self=<pycaret.classification.oop.ClassificationExperiment object at 0x000001B505303310>, estimator=Pipeline(memory=Memory(location=None),
+         steps=[('numerical_imputer',
+                 TransformerWrapper(include=['Air temperature [K]',
+                                             'Process temperature [K]',
+                                             'Rotational speed [rpm]',
+                                             'Torque [Nm]', 'Tool wear [min]'],
+                                    transformer=SimpleImputer())),
+                ('categorical_imputer',
+                 TransformerWrapper(include=['Type'],
+                                    transformer=SimpleImputer(strategy='most_frequent'))),
+                ('onehot_encodin...
+                                    transformer=OneHotEncoder(cols=['Type'],
+                                                              handle_missing='return_nan',
+                                                              use_cat_names=True))),
+                ('balance',
+                 TransformerWrapper(transformer=FixImbalancer(estimator=SMOTE(random_state=42)))),
+                ('normalize', TransformerWrapper(transformer=StandardScaler())),
+                ('clean_column_names',
+                 TransformerWrapper(transformer=CleanColumnNames())),
+                ('actual_estimator',
+                 ExtraTreesClassifier(n_jobs=-1, random_state=42))]), probability_threshold=None, encoded_labels=False, raw_score=True, round=4, verbose=True, ml_usecase=None, preprocess=True, encode_labels=<function _SupervisedExperiment.predict_model.<locals>.encode_labels at 0x000001B538D305E0>)
+2026-12-07 15:46:33,926:INFO:Checking exceptions
+2026-12-07 15:46:33,926:INFO:Preloading libraries
+2026-12-07 15:46:33,926:INFO:Set up data.
+2026-12-07 15:46:33,928:INFO:Set up index.
+2026-12-07 15:46:34,081:INFO:Initializing predict_model()
+2026-12-07 15:46:34,082:INFO:predict_model(self=<pycaret.classification.oop.ClassificationExperiment object at 0x000001B504228390>, estimator=Pipeline(memory=Memory(location=None),
+         steps=[('numerical_imputer',
+                 TransformerWrapper(include=['Air temperature [K]',
+                                             'Process temperature [K]',
+                                             'Rotational speed [rpm]',
+                                             'Torque [Nm]', 'Tool wear [min]'],
+                                    transformer=SimpleImputer())),
+                ('categorical_imputer',
+                 TransformerWrapper(include=['Type'],
+                                    transformer=SimpleImputer(strategy='most_frequent'))),
+                ('onehot_encodin...
+                                    transformer=OneHotEncoder(cols=['Type'],
+                                                              handle_missing='return_nan',
+                                                              use_cat_names=True))),
+                ('balance',
+                 TransformerWrapper(transformer=FixImbalancer(estimator=SMOTE(random_state=42)))),
+                ('normalize', TransformerWrapper(transformer=StandardScaler())),
+                ('clean_column_names',
+                 TransformerWrapper(transformer=CleanColumnNames())),
+                ('actual_estimator',
+                 ExtraTreesClassifier(n_jobs=-1, random_state=42))]), probability_threshold=None, encoded_labels=False, raw_score=True, round=4, verbose=True, ml_usecase=None, preprocess=True, encode_labels=<function _SupervisedExperiment.predict_model.<locals>.encode_labels at 0x000001B538D305E0>)
+2026-12-07 15:46:34,082:INFO:Checking exceptions
+2026-12-07 15:46:34,082:INFO:Preloading libraries
+2026-12-07 15:46:34,082:INFO:Set up data.
+2026-12-07 15:46:34,084:INFO:Set up index.
+2026-12-07 15:46:51,588:WARNING:
+'cuml' is a soft dependency and not included in the pycaret installation. Please run: `pip install cuml` to install.
+2026-12-07 15:46:51,588:WARNING:
+'cuml' is a soft dependency and not included in the pycaret installation. Please run: `pip install cuml` to install.
+2026-12-07 15:46:51,589:WARNING:
+'cuml' is a soft dependency and not included in the pycaret installation. Please run: `pip install cuml` to install.
+2026-12-07 15:46:51,589:WARNING:
+'cuml' is a soft dependency and not included in the pycaret installation. Please run: `pip install cuml` to install.
+2026-12-07 15:46:52,651:INFO:Initializing load_model()
+2026-12-07 15:46:52,652:INFO:load_model(model_name=C:\Users\ASUS\OneDrive\Desktop\Industrial-Equipment-Failure-Prediction\models\final_extra_trees_threshold_045, platform=None, authentication=None, verbose=True)
+2026-12-07 15:46:52,791:WARNING:C:\Users\ASUS\OneDrive\Desktop\Industrial-Equipment-Failure-Prediction\.venv311\Lib\site-packages\_distutils_hack\__init__.py:33: UserWarning: Setuptools is replacing distutils.
+  warnings.warn("Setuptools is replacing distutils.")
+
+2026-12-07 15:46:52,818:WARNING:C:\Users\ASUS\OneDrive\Desktop\Industrial-Equipment-Failure-Prediction\.venv311\Lib\site-packages\pycaret\internal\pipeline.py:148: UserWarning: Version mismatch:
+current: {'deps_info': {'pip': '26.3', 'setuptools': '65.5.0', 'pycaret': '3.3.2', 'IPython': '9.17.1', 'ipywidgets': '8.1.9', 'tqdm': '4.70.1', 'numpy': '1.26.4', 'pandas': '2.1.4', 'jinja2': '3.1.6', 'scipy': '1.11.4', 'joblib': '1.3.2', 'sklearn': '1.4.2', 'pyod': '3.4.0', 'imblearn': '0.14.2', 'category_encoders': '2.7.0', 'lightgbm': '4.7.0', 'numba': '0.68.0', 'requests': '2.34.2', 'matplotlib': '3.7.5', 'scikitplot': '0.3.7', 'yellowbrick': '1.5', 'plotly': '6.9.0', 'plotly-resampler': 'Not installed', 'kaleido': '1.5.0', 'schemdraw': '0.15', 'statsmodels': '0.15.0', 'sktime': '0.26.0', 'tbats': '1.1.3', 'pmdarima': '2.0.4', 'psutil': '7.2.2', 'markupsafe': '3.0.4', 'pickle5': 'Not installed', 'cloudpickle': '3.1.2', 'deprecation': '2.1.0', 'xxhash': '4.0.1', 'wurlitzer': 'Not installed'}, 'python': {'version': '3.11.9', 'machine': 'AMD64'}}
+pickle: {'deps_info': {'pip': '26.2.1', 'setuptools': '65.5.0', 'pycaret': '3.3.2', 'IPython': '9.17.1', 'ipywidgets': '8.1.9', 'tqdm': '4.70.1', 'numpy': '1.26.4', 'pandas': '2.1.4', 'jinja2': '3.1.6', 'scipy': '1.11.4', 'joblib': '1.3.2', 'sklearn': '1.4.2', 'pyod': '3.4.0', 'imblearn': '0.14.2', 'category_encoders': '2.7.0', 'lightgbm': '4.7.0', 'numba': '0.68.0', 'requests': '2.34.2', 'matplotlib': '3.7.5', 'scikitplot': '0.3.7', 'yellowbrick': '1.5', 'plotly': '6.9.0', 'plotly-resampler': 'Not installed', 'kaleido': '1.5.0', 'schemdraw': '0.15', 'statsmodels': '0.15.0', 'sktime': '0.26.0', 'tbats': '1.1.3', 'pmdarima': '2.0.4', 'psutil': '7.2.2', 'markupsafe': '3.0.4', 'pickle5': 'Not installed', 'cloudpickle': '3.1.2', 'deprecation': '2.1.0', 'xxhash': '4.0.1', 'wurlitzer': 'Not installed'}, 'python': {'version': '3.11.9', 'machine': 'AMD64'}}
+  warnings.warn(
+
+2026-12-07 15:47:49,309:WARNING:
+'cuml' is a soft dependency and not included in the pycaret installation. Please run: `pip install cuml` to install.
+2026-12-07 15:47:49,309:WARNING:
+'cuml' is a soft dependency and not included in the pycaret installation. Please run: `pip install cuml` to install.
+2026-12-07 15:47:49,309:WARNING:
+'cuml' is a soft dependency and not included in the pycaret installation. Please run: `pip install cuml` to install.
+2026-12-07 15:47:49,309:WARNING:
+'cuml' is a soft dependency and not included in the pycaret installation. Please run: `pip install cuml` to install.
+2026-12-07 15:47:50,970:INFO:Initializing load_model()
+2026-12-07 15:47:50,970:INFO:load_model(model_name=C:\Users\ASUS\OneDrive\Desktop\Industrial-Equipment-Failure-Prediction\models\final_extra_trees_threshold_045, platform=None, authentication=None, verbose=True)
+2026-12-07 15:47:51,117:WARNING:C:\Users\ASUS\OneDrive\Desktop\Industrial-Equipment-Failure-Prediction\.venv311\Lib\site-packages\_distutils_hack\__init__.py:33: UserWarning: Setuptools is replacing distutils.
+  warnings.warn("Setuptools is replacing distutils.")
+
+2026-12-07 15:47:51,154:WARNING:C:\Users\ASUS\OneDrive\Desktop\Industrial-Equipment-Failure-Prediction\.venv311\Lib\site-packages\pycaret\internal\pipeline.py:148: UserWarning: Version mismatch:
+current: {'deps_info': {'pip': '26.3', 'setuptools': '65.5.0', 'pycaret': '3.3.2', 'IPython': '9.17.1', 'ipywidgets': '8.1.9', 'tqdm': '4.70.1', 'numpy': '1.26.4', 'pandas': '2.1.4', 'jinja2': '3.1.6', 'scipy': '1.11.4', 'joblib': '1.3.2', 'sklearn': '1.4.2', 'pyod': '3.4.0', 'imblearn': '0.14.2', 'category_encoders': '2.7.0', 'lightgbm': '4.7.0', 'numba': '0.68.0', 'requests': '2.34.2', 'matplotlib': '3.7.5', 'scikitplot': '0.3.7', 'yellowbrick': '1.5', 'plotly': '6.9.0', 'plotly-resampler': 'Not installed', 'kaleido': '1.5.0', 'schemdraw': '0.15', 'statsmodels': '0.15.0', 'sktime': '0.26.0', 'tbats': '1.1.3', 'pmdarima': '2.0.4', 'psutil': '7.2.2', 'markupsafe': '3.0.4', 'pickle5': 'Not installed', 'cloudpickle': '3.1.2', 'deprecation': '2.1.0', 'xxhash': '4.0.1', 'wurlitzer': 'Not installed'}, 'python': {'version': '3.11.9', 'machine': 'AMD64'}}
+pickle: {'deps_info': {'pip': '26.2.1', 'setuptools': '65.5.0', 'pycaret': '3.3.2', 'IPython': '9.17.1', 'ipywidgets': '8.1.9', 'tqdm': '4.70.1', 'numpy': '1.26.4', 'pandas': '2.1.4', 'jinja2': '3.1.6', 'scipy': '1.11.4', 'joblib': '1.3.2', 'sklearn': '1.4.2', 'pyod': '3.4.0', 'imblearn': '0.14.2', 'category_encoders': '2.7.0', 'lightgbm': '4.7.0', 'numba': '0.68.0', 'requests': '2.34.2', 'matplotlib': '3.7.5', 'scikitplot': '0.3.7', 'yellowbrick': '1.5', 'plotly': '6.9.0', 'plotly-resampler': 'Not installed', 'kaleido': '1.5.0', 'schemdraw': '0.15', 'statsmodels': '0.15.0', 'sktime': '0.26.0', 'tbats': '1.1.3', 'pmdarima': '2.0.4', 'psutil': '7.2.2', 'markupsafe': '3.0.4', 'pickle5': 'Not installed', 'cloudpickle': '3.1.2', 'deprecation': '2.1.0', 'xxhash': '4.0.1', 'wurlitzer': 'Not installed'}, 'python': {'version': '3.11.9', 'machine': 'AMD64'}}
+  warnings.warn(
+
+2026-12-07 15:48:20,839:INFO:Initializing predict_model()
+2026-12-07 15:48:20,839:INFO:predict_model(self=<pycaret.classification.oop.ClassificationExperiment object at 0x00000252C4300AD0>, estimator=Pipeline(memory=Memory(location=None),
+         steps=[('numerical_imputer',
+                 TransformerWrapper(include=['Air temperature [K]',
+                                             'Process temperature [K]',
+                                             'Rotational speed [rpm]',
+                                             'Torque [Nm]', 'Tool wear [min]'],
+                                    transformer=SimpleImputer())),
+                ('categorical_imputer',
+                 TransformerWrapper(include=['Type'],
+                                    transformer=SimpleImputer(strategy='most_frequent'))),
+                ('onehot_encodin...
+                                    transformer=OneHotEncoder(cols=['Type'],
+                                                              handle_missing='return_nan',
+                                                              use_cat_names=True))),
+                ('balance',
+                 TransformerWrapper(transformer=FixImbalancer(estimator=SMOTE(random_state=42)))),
+                ('normalize', TransformerWrapper(transformer=StandardScaler())),
+                ('clean_column_names',
+                 TransformerWrapper(transformer=CleanColumnNames())),
+                ('actual_estimator',
+                 ExtraTreesClassifier(n_jobs=-1, random_state=42))]), probability_threshold=None, encoded_labels=False, raw_score=True, round=4, verbose=True, ml_usecase=None, preprocess=True, encode_labels=<function _SupervisedExperiment.predict_model.<locals>.encode_labels at 0x00000252C42A3F60>)
+2026-12-07 15:48:20,839:INFO:Checking exceptions
+2026-12-07 15:48:20,839:INFO:Preloading libraries
+2026-12-07 15:48:20,839:INFO:Set up data.
+2026-12-07 15:48:20,842:INFO:Set up index.
+2026-12-07 15:48:21,007:INFO:Initializing predict_model()
+2026-12-07 15:48:21,007:INFO:predict_model(self=<pycaret.classification.oop.ClassificationExperiment object at 0x00000252C433B690>, estimator=Pipeline(memory=Memory(location=None),
+         steps=[('numerical_imputer',
+                 TransformerWrapper(include=['Air temperature [K]',
+                                             'Process temperature [K]',
+                                             'Rotational speed [rpm]',
+                                             'Torque [Nm]', 'Tool wear [min]'],
+                                    transformer=SimpleImputer())),
+                ('categorical_imputer',
+                 TransformerWrapper(include=['Type'],
+                                    transformer=SimpleImputer(strategy='most_frequent'))),
+                ('onehot_encodin...
+                                    transformer=OneHotEncoder(cols=['Type'],
+                                                              handle_missing='return_nan',
+                                                              use_cat_names=True))),
+                ('balance',
+                 TransformerWrapper(transformer=FixImbalancer(estimator=SMOTE(random_state=42)))),
+                ('normalize', TransformerWrapper(transformer=StandardScaler())),
+                ('clean_column_names',
+                 TransformerWrapper(transformer=CleanColumnNames())),
+                ('actual_estimator',
+                 ExtraTreesClassifier(n_jobs=-1, random_state=42))]), probability_threshold=None, encoded_labels=False, raw_score=True, round=4, verbose=True, ml_usecase=None, preprocess=True, encode_labels=<function _SupervisedExperiment.predict_model.<locals>.encode_labels at 0x00000252C43D3740>)
+2026-12-07 15:48:21,007:INFO:Checking exceptions
+2026-12-07 15:48:21,007:INFO:Preloading libraries
+2026-12-07 15:48:21,008:INFO:Set up data.
+2026-12-07 15:48:21,009:INFO:Set up index.
+2026-12-07 15:54:50,453:INFO:Initializing predict_model()
+2026-12-07 15:54:50,453:INFO:predict_model(self=<pycaret.classification.oop.ClassificationExperiment object at 0x00000252C43EC490>, estimator=Pipeline(memory=Memory(location=None),
+         steps=[('numerical_imputer',
+                 TransformerWrapper(include=['Air temperature [K]',
+                                             'Process temperature [K]',
+                                             'Rotational speed [rpm]',
+                                             'Torque [Nm]', 'Tool wear [min]'],
+                                    transformer=SimpleImputer())),
+                ('categorical_imputer',
+                 TransformerWrapper(include=['Type'],
+                                    transformer=SimpleImputer(strategy='most_frequent'))),
+                ('onehot_encodin...
+                                    transformer=OneHotEncoder(cols=['Type'],
+                                                              handle_missing='return_nan',
+                                                              use_cat_names=True))),
+                ('balance',
+                 TransformerWrapper(transformer=FixImbalancer(estimator=SMOTE(random_state=42)))),
+                ('normalize', TransformerWrapper(transformer=StandardScaler())),
+                ('clean_column_names',
+                 TransformerWrapper(transformer=CleanColumnNames())),
+                ('actual_estimator',
+                 ExtraTreesClassifier(n_jobs=-1, random_state=42))]), probability_threshold=None, encoded_labels=False, raw_score=True, round=4, verbose=True, ml_usecase=None, preprocess=True, encode_labels=<function _SupervisedExperiment.predict_model.<locals>.encode_labels at 0x00000252C43D22A0>)
+2026-12-07 15:54:50,453:INFO:Checking exceptions
+2026-12-07 15:54:50,453:INFO:Preloading libraries
+2026-12-07 15:54:50,453:INFO:Set up data.
+2026-12-07 15:54:50,456:INFO:Set up index.
+2026-12-07 15:58:44,474:INFO:Initializing predict_model()
+2026-12-07 15:58:44,474:INFO:predict_model(self=<pycaret.classification.oop.ClassificationExperiment object at 0x00000252C43CF490>, estimator=Pipeline(memory=Memory(location=None),
+         steps=[('numerical_imputer',
+                 TransformerWrapper(include=['Air temperature [K]',
+                                             'Process temperature [K]',
+                                             'Rotational speed [rpm]',
+                                             'Torque [Nm]', 'Tool wear [min]'],
+                                    transformer=SimpleImputer())),
+                ('categorical_imputer',
+                 TransformerWrapper(include=['Type'],
+                                    transformer=SimpleImputer(strategy='most_frequent'))),
+                ('onehot_encodin...
+                                    transformer=OneHotEncoder(cols=['Type'],
+                                                              handle_missing='return_nan',
+                                                              use_cat_names=True))),
+                ('balance',
+                 TransformerWrapper(transformer=FixImbalancer(estimator=SMOTE(random_state=42)))),
+                ('normalize', TransformerWrapper(transformer=StandardScaler())),
+                ('clean_column_names',
+                 TransformerWrapper(transformer=CleanColumnNames())),
+                ('actual_estimator',
+                 ExtraTreesClassifier(n_jobs=-1, random_state=42))]), probability_threshold=None, encoded_labels=False, raw_score=True, round=4, verbose=True, ml_usecase=None, preprocess=True, encode_labels=<function _SupervisedExperiment.predict_model.<locals>.encode_labels at 0x00000252C43D3CE0>)
+2026-12-07 15:58:44,474:INFO:Checking exceptions
+2026-12-07 15:58:44,474:INFO:Preloading libraries
+2026-12-07 15:58:44,475:INFO:Set up data.
+2026-12-07 15:58:44,477:INFO:Set up index.
