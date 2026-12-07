@@ -1,238 +1,127 @@
-# Industrial Equipment Failure Prediction System
+# Machine Health Monitor — Industrial Equipment Failure Prediction
 
-![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=flat&logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-0.143.0-009688?style=flat&logo=fastapi&logoColor=white)
-![React](https://img.shields.io/badge/React-19-61DAFB?style=flat&logo=react&logoColor=black)
-![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat&logo=vite&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?style=flat&logo=tailwind-css&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-1.4.2-F7931E?style=flat&logo=scikit-learn&logoColor=white)
+[![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.143.0-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![React](https://img.shields.io/badge/React-19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-0F172A?style=for-the-badge&logo=tailwind-css&logoColor=38B2AC)](https://tailwindcss.com/)
+[![scikit-learn](https://img.shields.io/badge/scikit--learn-1.4.2-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white)](https://scikit-learn.org/)
 
-An end-to-end predictive maintenance system that processes machine sensor telemetry through a trained **Extra Trees Classifier** to detect industrial equipment failure risk before breakdown occurs. Features a high-performance **FastAPI** REST backend and a modern, responsive **React 19 + Tailwind CSS** dashboard.
+**Machine Health Monitor** is an end-to-end predictive maintenance web application that pairs a **FastAPI** inference service and a tuned **Extra Trees** classification pipeline (`threshold = 0.45`) with a calm, modern **React 19** interface designed for clarity, responsiveness, and fast operator decision-making.
 
 ---
 
 ## Table of Contents
 
-- [Project Overview](#project-overview)
-- [Key Features](#key-features)
+- [Overview](#overview)
+- [Application Experience](#application-experience)
 - [System Architecture](#system-architecture)
 - [Technology Stack](#technology-stack)
-- [Dataset and Features](#dataset-and-features)
-- [Machine Learning Workflow](#machine-learning-workflow)
-- [Model Evaluation](#model-evaluation)
-- [API Documentation](#api-documentation)
-- [Installation and Local Setup](#installation-and-local-setup)
-- [Testing Examples](#testing-examples)
+- [API Reference](#api-reference)
+- [Dataset & Machine Learning Pipeline](#dataset--machine-learning-pipeline)
+- [Local Development Setup](#local-development-setup)
+- [Verified Test Cases](#verified-test-cases)
 - [Project Structure](#project-structure)
-- [Limitations and Future Improvements](#limitations-and-future-improvements)
-- [Author and License](#author-and-license)
+- [Scope & Limitations](#scope--limitations)
 
 ---
 
-## Project Overview
+## Overview
 
-In industrial manufacturing, unplanned machine breakdowns cause substantial financial losses, scrap parts, and safety hazards. Conventional maintenance approaches typically rely either on **reactive maintenance** (running equipment until failure occurs) or **rigid preventive maintenance** (servicing machines on fixed calendar schedules regardless of actual physical wear).
+Unplanned equipment breakdowns lead to costly downtime, scrapped production runs, and reactive maintenance cycles. **Machine Health Monitor** helps operators and maintenance teams evaluate equipment condition using six operational readings before issues escalate:
 
-**Predictive maintenance (PdM)** uses sensor telemetry—including rotational speed, torque loads, thermal gradients, and cumulative tool wear—to estimate failure risk based on actual operating stress.
+1. **Machine Type** (`L`, `M`, or `H` duty tier)
+2. **Air Temperature** (`K`)
+3. **Process Temperature** (`K`)
+4. **Rotational Speed** (`RPM`)
+5. **Torque** (`Nm`)
+6. **Tool Wear** (`Minutes`)
 
-### Project Objective
-The objective of this project is to build an end-to-end predictive maintenance application that:
-1. Validates physical sensor parameters against operational constraints.
-2. Generates real-time failure risk predictions via a serialized Extra Trees classification pipeline.
-3. Compares model probability scores against an empirically tuned decision threshold of **`0.45`** to prioritize minority-class failure detection.
-4. Delivers an industrial SaaS dashboard for engineers to evaluate equipment, inspect session logs, and review held-out model validation metrics.
-
-> **Operational Scope Notice:** This application processes manually submitted telemetry and benchmark samples through a local API. It does not connect to live streaming factory IoT sensors or OPC-UA brokers.
+Incoming readings are validated both in the browser and by FastAPI/Pydantic before being scored by a serialized **Extra Trees** pipeline (`models/final_extra_trees_threshold_045.pkl`) using an empirically tuned **`0.45`** decision cutoff.
 
 ---
 
-## Key Features
+## Application Experience
 
-- **Six-Feature Sensor Input Form:** Interactive parameter input covering product variant (`L`, `M`, `H`), ambient air temperature, process temperature, rotational speed, torque, and cumulative tool wear.
-- **Physical Consistency Validation:** Client-side and server-side validation enforcing domain constraints, such as ensuring process temperature meets or exceeds ambient air temperature ($T_{\text{process}} \ge T_{\text{air}}$).
-- **Extra Trees Classification Engine:** Evaluates non-linear feature interactions and high-variance telemetry using an ensemble tree pipeline.
-- **Tuned Decision Threshold (`0.45`):** Adjusted cutoff optimized on validation data to capture equipment failure risks in heavily imbalanced data.
-- **Visual Risk Gauge & Status Badges:** Displays failure probability percentages, raw model output scores, threshold markers, and diagnostic recommendations (`FAILURE RISK DETECTED` vs `NO FAILURE FLAGGED`).
-- **Live Backend Connection Monitoring:** Real-time health polling (`GET /`) displaying connection status directly in the navigation bar.
-- **Session-Based Prediction History:** Logs telemetry submissions during the browser session with search, status filtering, variant filtering, and column sorting.
-- **CSV Telemetry Export:** One-click download of session predictions for local analysis.
-- **Machine Variant Benchmarks:** Pre-configured telemetry profiles for Variants L, M, and H with quick-load capabilities into the prediction form.
-- **Offline Model Validation View:** Displays held-out test-set metrics, an interactive $2 \times 2$ confusion matrix, and a performance chart.
+The redesigned frontend uses a clean off-white (`#F8F9F7`), sage green, muted teal, and subtle blue palette with **Plus Jakarta Sans** and **Inter** typography, floating glassmorphic navigation, and lightweight CSS 3D depth across three focused pages:
 
+| Section | Component | Purpose |
+|---|---|---|
+| **Home** *(Default Landing)* | `HomePage.jsx` | Hero section with an interactive 3D parallax machine stage (`HomeHeroIllustration.jsx`), floating status indicators, a 3-step *How It Works* walkthrough (`Step3DIllustration.jsx`), and quick CTAs. |
+| **Dashboard** | `DashboardPage.jsx` | Real-time session summary (*Machines Checked*, *Good Condition*, *Needs Attention*, *Recent Checks*), isometric 3D monitor visual (`Machine3DIllustration.jsx`), and a *Recent Machine Checks* log with one-click re-check. |
+| **Check Machine Health** | `CheckHealthPage.jsx` | Accessible 6-input form (`MachineCheckForm.jsx`) with **Normal Sample**, **Risk Sample**, and **Clear All** actions, inline validation, and an animated result card (`HealthResultPanel.jsx`) with green/amber/red indicators and next-step guidance. |
+
+### Key Capabilities
+- **Real-Time Prediction & Health Polling:** Polls `GET /` to display live backend readiness (`Service Ready` / `Service Offline`) and submits readings to `POST /predict`.
+- **Interactive 3D Visuals Without Heavy Overhead:** Combines pointer-tracked CSS 3D perspective (`perspective: 1200px`, `preserve-3d`) and lightweight SVG illustrations with `prefers-reduced-motion` support.
+- **Session-Scoped History:** Persists checks during the active browser session via `sessionStorage` (`frontend/src/utils/storage.js`) without fabricating statistics or placeholder records.
+- **Fully Responsive Layout:** Adapts cleanly across desktop, tablet, and mobile viewports with a collapsible mobile navigation drawer and stacked check cards.
+
+---
 
 ## System Architecture
 
-The application cleanly separates the machine learning inference backend from the user presentation layer:
-
 ```mermaid
-flowchart TD
-    subgraph Client ["Frontend (React 19 + Vite + Tailwind CSS)"]
-        UI["Sensor Telemetry Form"]
-        VAL["Client Validation (T_process >= T_air)"]
-        DASH["Dashboard & Risk Gauge"]
-        HIST["Session Storage & CSV Export"]
+flowchart LR
+    subgraph Frontend ["Frontend — React 19 + Vite + Tailwind CSS"]
+        NAV["Floating Navbar (Home · Dashboard · Check Machine Health)"]
+        HOME["HomePage (3D Parallax Stage & How It Works)"]
+        DASH["DashboardPage (Session KPIs & Recent Checks)"]
+        CHECK["CheckHealthPage (MachineCheckForm & HealthResultPanel)"]
+        STORE["sessionStorage History"]
     end
 
-    subgraph Server ["Backend (FastAPI REST API)"]
-        EP["POST /predict Endpoint"]
-        PYD["Pydantic v2 Schema Validation"]
-        DF["Pandas DataFrame Synthesis"]
-        CORS["CORS Middleware"]
+    subgraph Backend ["Backend — FastAPI (Port 8000)"]
+        HEALTH["GET / (Health Check)"]
+        PRED["POST /predict"]
+        VAL["Pydantic v2 Schema + Thermal Guard (T_proc >= T_air)"]
+        DF["Pandas DataFrame Builder"]
     end
 
-    subgraph ML ["Machine Learning Pipeline"]
-        MODEL[("final_extra_trees_threshold_045.pkl")]
-        TRANS["PyCaret / Scikit-Learn Preprocessor"]
-        ET["Extra Trees Classifier"]
-        THRESH{"Score >= 0.45?"}
+    subgraph ML ["Inference Pipeline"]
+        PKL[("final_extra_trees_threshold_045.pkl")]
+        SCORE["Extra Trees Raw Score"]
+        CUT{"Score >= 0.45?"}
     end
 
-    UI --> VAL
-    VAL -->|HTTP POST JSON| EP
-    EP --> PYD
-    PYD --> DF
-    DF --> MODEL
-    MODEL --> TRANS
-    TRANS --> ET
-    ET -->|Raw Probability Score| THRESH
-    THRESH -->|Risk / Safe Decision| EP
-    EP -->|JSON Response| DASH
-    DASH --> HIST
+    NAV --> HOME
+    NAV --> DASH
+    NAV --> CHECK
+    CHECK -->|HTTP POST JSON| PRED
+    NAV -->|Poll| HEALTH
+    PRED --> VAL --> DF --> PKL --> SCORE --> CUT
+    CUT -->|JSON Result| CHECK
+    CHECK --> STORE --> DASH
 ```
-
-### Architectural Separation
-- **Frontend Layer:** Built with React 19 and Vite. Handles form state, parameter formatting (Kelvin, rpm, Nm, minutes), client-side range guards, and session storage. It communicates with the backend exclusively via asynchronous HTTP requests.
-- **Backend Layer:** Powered by FastAPI and Uvicorn. Exposes REST endpoints (`GET /`, `POST /predict`), validates incoming payloads against Pydantic schemas, converts inputs into Pandas DataFrames, and coordinates pipeline execution.
-- **Inference Pipeline:** A pre-fitted PyCaret/scikit-learn pipeline loaded into memory once at application startup to eliminate per-request model loading overhead.
 
 ---
 
 ## Technology Stack
 
-| Technology | Category | Role in Project |
-|---|---|---|
-| **Python 3.11** | Core Language | Backend API runtime and machine learning model development |
-| **FastAPI** (`0.143.0`) | Backend Framework | High-performance REST API with automatic OpenAPI documentation |
-| **Uvicorn** (`0.54.0`) | ASGI Server | Asynchronous web server hosting the FastAPI application |
-| **PyCaret** (`3.3.2`) | ML Automation | Model experiment tracking, preprocessing pipeline assembly, and serialization |
-| **scikit-learn** (`1.4.2`) | Machine Learning | Extra Trees Classifier training, threshold tuning, and holdout evaluation |
-| **pandas** (`2.1.4`) | Data Processing | Data cleaning, DataFrame conversion, and holdout set management |
-| **NumPy** (`1.26.4`) | Numerical Computing | Vectorized array operations and threshold grid generation |
-| **React** (`19.2.8`) | Frontend Library | Component architecture, application state, and view routing |
-| **Vite** (`8.3.0`) | Build Tool | Fast local development server and optimized production asset bundler |
-| **Tailwind CSS** (`3.4.19`) | Styling | Utility-first responsive styling and custom industrial color scheme |
-| **Recharts** (`3.10.1`) | Data Visualization | Interactive bar charts and session ratio pie charts |
-| **Lucide React** (`1.56.0`) | UI Icons | Modern iconography across navigation, cards, and status alerts |
-
----
-
-## Dataset and Features
-
-The model is trained on the **AI4I 2020 Predictive Maintenance Dataset**, sourced from the [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset). The dataset contains 10,000 synthetic observations reflecting realistic milling machine operations.
-
-### Model Input Features
-
-| Feature Name | Raw Column Name | Unit / Range | Description |
+| Layer | Technology | Version | Purpose |
 |---|---|---|---|
-| **Machine Type** | `Type` | `L`, `M`, `H` | Product variant quality: Low (50%), Medium (30%), High (20%) |
-| **Air Temperature** | `Air temperature [K]` | $250 - 350\text{ K}$ | Ambient room temperature |
-| **Process Temperature** | `Process temperature [K]` | $250 - 400\text{ K}$ | Temperature generated during milling ($T_{\text{process}} \ge T_{\text{air}}$) |
-| **Rotational Speed** | `Rotational speed [rpm]` | $1 - 10,000\text{ rpm}$ | Spindle motor rotational frequency |
-| **Torque** | `Torque [Nm]` | $0 - 200\text{ Nm}$ | Mechanical rotational torque |
-| **Tool Wear** | `Tool wear [min]` | $0 - 300\text{ min}$ | Cumulative machining duration on cutting tool |
-
-- **Target Variable:** `Machine failure` (`0` = No Failure, `1` = Failure Risk).
-
-### Data Preprocessing and Leakage Prevention
-During initial data preparation (`src/preprocessing.py`):
-1. **Duplicate Removal:** Checked and confirmed zero duplicate records.
-2. **Identifier Removal:** Dropped non-predictive keys (`UDI`, `Product ID`).
-3. **Leakage Prevention:** Dropped specific failure mode flags (`TWF`, `HDF`, `PWF`, `OSF`, `RNF`). These columns represent direct diagnostic indicators that are only known *after* a failure occurs. Retaining them would cause artificial data leakage.
-4. **Stratified Partitioning:** Split data into **80% training** (8,000 samples) and **20% testing** (2,000 samples) with stratified class ratios matching the 3.4% failure prevalence.
+| **Backend API** | FastAPI | `0.143.0` | REST endpoints, OpenAPI docs (`/docs`), CORS middleware |
+| **ASGI Server** | Uvicorn | `0.54.0` | Local and development HTTP server |
+| **Validation** | Pydantic | `2.14.1` | Input bounds and type enforcement |
+| **ML Pipeline** | PyCaret / scikit-learn | `3.3.2` / `1.4.2` | Preprocessing and Extra Trees classification |
+| **Data Handling** | pandas / NumPy | `2.1.4` / `1.26.4` | Inference DataFrame formatting and evaluation |
+| **Frontend UI** | React | `19.2.8` | Component-driven UI and state management |
+| **Build & Lint** | Vite / oxlint | `8.3.0` / `1.81.0` | Fast HMR dev server, bundling, and zero-warning linting |
+| **Styling & Icons** | Tailwind CSS / Lucide React | `3.4.19` / `1.56.0` | Utility-first styling, custom palette, and crisp icons |
 
 ---
 
-## Machine Learning Workflow
-
-```text
-1. Exploratory Data Analysis (src/01_data_understanding.py, src/02_eda.py)
-   ├── Missing value verification & summary distributions
-   └── Class imbalance identification (3.4% positive failure rate)
-       │
-2. Preprocessing & Leakage Removal (src/preprocessing.py)
-   ├── Drop UDI, Product ID, and failure mode flags (TWF, HDF, PWF, OSF, RNF)
-   └── Stratified train/test split (80% train = 8,000 / 20% test = 2,000)
-       │
-3. Model Comparison & Selection (src/compare_models.py, src/compare_rf_et.py)
-   ├── Evaluated multiple algorithms (Logistic Regression, Random Forest, Extra Trees)
-   └── Extra Trees selected for lower variance and superior minority recall
-       │
-4. Threshold Tuning on Validation Split (src/tune_threshold.py)
-   ├── Partitioned training set into 6,400 fit / 1,600 validation rows
-   ├── Evaluated thresholds from 0.10 to 0.60 in steps of 0.05
-   └── Selected threshold = 0.45 to optimize failure detection (F1 / Recall)
-       │
-5. Final Model Training & Serialization (src/train_final_model.py)
-   ├── Fitted Extra Trees pipeline on all 8,000 training observations
-   └── Serialized pipeline to models/final_extra_trees_threshold_045.pkl
-       │
-6. Held-Out Test Evaluation (src/evaluate_final_model.py)
-   └── Verified final performance on 2,000 untouched test samples
-```
-
----
-
-## Model Evaluation
-
-### Held-Out Test-Set Results
-
-The final Extra Trees model was evaluated on the **2,000 untouched test samples** at the selected decision threshold of **`0.45`**.
-
-| Metric | Held-Out Test Result | Interpretation |
-|---|---:|---|
-| **Accuracy** | **96.35%** | $1,927 / 2,000$ overall classifications correct |
-| **Failure Precision** | **47.42%** | $46 / 97$ failure alarms were true physical failures |
-| **Failure Recall** | **67.65%** | $46 / 68$ actual failures successfully detected |
-| **Failure F1-Score** | **55.76%** | Harmonic balance between precision and recall |
-| **Test Samples ($N$)** | **2,000** | Total independent holdout evaluations |
-| **Actual Failures** | **68** | Physical failure instances (3.4% prevalence) |
-| **Failures Detected (TP)** | **46** | True positives identified |
-| **Failures Missed (FN)** | **22** | False negatives (critical missed breakdowns) |
-| **False Alarms (FP)** | **51** | False positives (operational inspections incurred) |
-| **Correct Rejections (TN)** | **1,881** | True negatives (normal machine cycles verified) |
-| **Decision Threshold** | **0.45** | Optimized classification cutoff |
-
-### Test-Set Confusion Matrix
-
-| Actual \ Predicted | Predicted: No Failure | Predicted: Failure Risk | Total Actual |
-|---|---:|---:|---:|
-| **Actual: No Failure** | **1,881** *(TN)* | **51** *(FP)* | 1,932 |
-| **Actual: Failure** | **22** *(FN)* | **46** *(TP)* | 68 |
-| **Total Predicted** | 1,903 | 97 | 2,000 |
-
-### Critical Technical Analysis
-
-1. **The Accuracy Paradox in Imbalanced Telemetry:**  
-   In predictive maintenance datasets, equipment failure is rare (3.4% prevalence in this holdout set). A naive baseline model predicting "No Failure" for every sample achieves **96.60% accuracy** while detecting zero failures. Thus, overall accuracy is a misleading metric for failure detection.
-2. **Threshold Tuning Rationale (`0.45` vs `0.50`):**  
-   At the standard default threshold of `0.50`, tree ensembles miss more borderline failure events. Lowering the threshold to **`0.45`** increases failure recall to **67.65%**, successfully flagging 46 of 68 breakdowns.
-3. **Operational Trade-Off:**  
-   Achieving 67.65% recall introduces 51 false alarms (precision of 47.42%). In an industrial plant, the cost of conducting a planned preventive inspection is typically far lower than an unexpected catastrophic spindle seizure.
-4. **Missed Failures Limitation:**  
-   The model still missed **22 failures (false negatives)**. The system is designed as an advisory decision-support layer, not an autonomous shutdown system.
-
----
-
-## API Documentation
-
-The FastAPI service exposes a REST endpoint for real-time model scoring.
+## API Reference
 
 - **Base URL:** `http://127.0.0.1:8000`
-- **Interactive Swagger Docs:** `http://127.0.0.1:8000/docs`
+- **Interactive Docs:** `http://127.0.0.1:8000/docs`
 
-### Prediction Endpoint: `POST /predict`
+### `GET /`
+Returns service status metadata used by the frontend connection badge.
 
-#### Request Payload
+### `POST /predict`
+
+**Request Body:**
 ```json
 {
   "machine_type": "L",
@@ -244,7 +133,7 @@ The FastAPI service exposes a REST endpoint for real-time model scoring.
 }
 ```
 
-#### Response Payload
+**Response Body:**
 ```json
 {
   "failure_probability": 0.73,
@@ -254,164 +143,151 @@ The FastAPI service exposes a REST endpoint for real-time model scoring.
 }
 ```
 
-### Parameter Validation Rules
+### Validation Rules (`backend/main.py`)
 
-| Parameter | Type | Validation Rules | Error Behavior |
-|---|---|---|---|
-| `machine_type` | `string` | Regex `^[LMH]$` | HTTP 422 if not `L`, `M`, or `H` |
-| `air_temperature` | `float` | $250.0 \le T \le 350.0\text{ K}$ | HTTP 422 if out of bounds |
-| `process_temperature` | `float` | $250.0 \le T \le 400.0\text{ K}$ | HTTP 422 if out of bounds |
-| *Thermal consistency* | *rule* | $T_{\text{process}} \ge T_{\text{air}}$ | HTTP 422: *"Process temperature must be at least the air temperature."* |
-| `rotational_speed` | `integer` | $1 \le \text{speed} \le 10,000\text{ rpm}$ | HTTP 422 if $\le 0$ or $> 10,000$ |
-| `torque` | `float` | $0.0 \le \text{torque} \le 200.0\text{ Nm}$ | HTTP 422 if negative or $> 200$ |
-| `tool_wear` | `integer` | $0 \le \text{wear} \le 300\text{ min}$ | HTTP 422 if negative or $> 300$ |
-
-> **Score Interpretation Note:** The `failure_probability` score represents the raw tree voting proportion from the Extra Trees ensemble. It is an uncalibrated ranking index rather than a Bayesian probability of physical failure.
+| Field | Type | Constraints |
+|---|---|---|
+| `machine_type` | `string` | Must match `^[LMH]$` (`L`, `M`, or `H`) |
+| `air_temperature` | `float` | `250.0` to `350.0` K |
+| `process_temperature` | `float` | `250.0` to `400.0` K, and `process_temperature >= air_temperature` |
+| `rotational_speed` | `integer` | `1` to `10,000` RPM |
+| `torque` | `float` | `0.0` to `200.0` Nm |
+| `tool_wear` | `integer` | `0` to `300` minutes |
 
 ---
 
-## Installation and Local Setup
+## Dataset & Machine Learning Pipeline
+
+The model was trained on the **AI4I 2020 Predictive Maintenance Dataset** (`data/raw/ai4i2020.csv`, 10,000 observations, 3.4% failure prevalence).
+
+- **Leakage Prevention (`src/preprocessing.py`):** Removed `UDI`, `Product ID`, and post-failure diagnostic indicators (`TWF`, `HDF`, `PWF`, `OSF`, `RNF`) before creating an 80/20 stratified split (`8,000` training / `2,000` test samples).
+- **Threshold Tuning (`src/tune_threshold.py`):** Selected `0.45` over `0.50` to improve minority-class failure detection.
+- **Held-Out Test Evaluation (`src/evaluate_final_model.py`, $N = 2,000$ at threshold `0.45`):**
+
+| Metric | Value | Notes |
+|---|---:|---|
+| **Accuracy** | `96.35%` | `1,927 / 2,000` overall predictions correct |
+| **Failure Precision** | `47.42%` | `46 / 97` flagged alerts were actual failures |
+| **Failure Recall** | `67.65%` | `46 / 68` actual failures detected |
+| **Failure F1-Score** | `55.76%` | Harmonic balance at `0.45` cutoff |
+| **Confusion Matrix** | `TN: 1,881` · `FP: 51` · `FN: 22` · `TP: 46` | — |
+
+---
+
+## Local Development Setup
 
 ### Prerequisites
-- **Python 3.11+** installed
-- **Node.js 18+** and **npm** installed
-- **Windows PowerShell** (or bash) in VS Code
+- **Python 3.11+**
+- **Node.js 18+** and **npm**
 
----
-
-### Step 1: Run the FastAPI Backend
-
-Open a terminal in the project root:
+### 1. Start the FastAPI Backend
+From the project root:
 
 ```powershell
-# Activate the existing virtual environment:
+# Activate the Python 3.11 virtual environment
 .venv311\Scripts\activate
 
-# (Optional: If setting up on a fresh machine without .venv311):
+# (Or create a fresh environment and install dependencies)
 # python -m venv .venv311
 # .venv311\Scripts\activate
 # pip install -r requirements.txt
 
-# Start the FastAPI server with auto-reload:
-python -m uvicorn backend.main:app --reload
+# Launch the API server
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 --reload
 ```
 
-- Verify the server is running at: `http://127.0.0.1:8000`
-- API documentation will be available at: `http://127.0.0.1:8000/docs`
+Backend URL: `http://127.0.0.1:8000` · Swagger Docs: `http://127.0.0.1:8000/docs`
 
----
-
-### Step 2: Run the React Frontend
-
-Open a **second terminal** in the project root:
+### 2. Start the React Frontend
+In a second terminal from the project root:
 
 ```powershell
-# Navigate to the frontend directory:
 cd frontend
-
-# Install frontend dependencies (if not already installed):
 npm install
-
-# Start the Vite development server:
 npm run dev
 ```
 
-- Open your browser at: `http://localhost:5173`
+Frontend URL: `http://localhost:5173` (configurable backend URL via `frontend/.env` using `VITE_API_BASE_URL`).
+
+### 3. Lint & Production Build
+```powershell
+npm --prefix frontend run lint
+npm --prefix frontend run build
+```
 
 ---
 
-## Testing Examples
+## Verified Test Cases
 
-The dashboard includes quick-load presets on the **Failure Prediction** page matching these verified test cases:
+Both quick-load samples on the **Check Machine Health** page correspond to verified `/predict` responses:
 
-### Case A: Normal Operating Sample (`NO FAILURE FLAGGED`)
-- **Machine Type:** `M`
-- **Air Temperature:** `300.0 K`
-- **Process Temperature:** `310.0 K`
-- **Rotational Speed:** `1500 rpm`
-- **Torque:** `40.0 Nm`
-- **Tool Wear:** `120 min`
-- **Verified Result:**
-  - `failure_probability`: `0.0000` (`0.0%`)
-  - `prediction`: `NO FAILURE FLAGGED`
-  - `failure_risk_detected`: `false`
-
-### Case B: High-Risk Sample (`FAILURE RISK DETECTED`)
-- **Machine Type:** `L`
-- **Air Temperature:** `303.0 K`
-- **Process Temperature:** `313.0 K`
-- **Rotational Speed:** `1400 rpm`
-- **Torque:** `55.0 Nm`
-- **Tool Wear:** `240 min`
-- **Verified Result:**
-  - `failure_probability`: `0.7300` (`73.0%`)
-  - `threshold`: `0.45`
-  - `prediction`: `FAILURE RISK DETECTED`
-  - `failure_risk_detected`: `true`
+| Preset | Input Parameters | Expected Output |
+|---|---|---|
+| **Normal Sample** | `Type: M`, `Air: 300.0 K`, `Process: 310.0 K`, `Speed: 1500 RPM`, `Torque: 40.0 Nm`, `Tool Wear: 120 min` | `failure_probability: 0.0` (`0.0%`) · `NO FAILURE FLAGGED` · `failure_risk_detected: false` |
+| **Risk Sample** | `Type: L`, `Air: 303.0 K`, `Process: 313.0 K`, `Speed: 1400 RPM`, `Torque: 55.0 Nm`, `Tool Wear: 240 min` | `failure_probability: 0.73` (`73.0%`) · `FAILURE RISK DETECTED` · `failure_risk_detected: true` |
 
 ---
 
 ## Project Structure
 
 ```text
-Industrial Equipment Failure Prediction/
+Industrial-Equipment-Failure-Prediction/
 ├── backend/
-│   └── main.py                     # FastAPI server with CORS, Pydantic schema & /predict endpoint
+│   └── main.py                             # FastAPI app, Pydantic schema, CORS & /predict endpoint
 ├── data/
 │   ├── raw/
-│   │   └── ai4i2020.csv            # Original AI4I 2020 Predictive Maintenance dataset
-│   └── processed/                  # Stratified train/test splits (X_train, X_test, y_train, y_test)
+│   │   └── ai4i2020.csv                    # Raw AI4I 2020 dataset
+│   └── processed/                          # Stratified train/test CSV splits & test predictions
 ├── frontend/
-│   ├── public/                     # Static icons and assets
+│   ├── public/
+│   │   └── favicon.svg                     # Brand icon
 │   ├── src/
+│   │   ├── assets/
+│   │   │   └── home-machine.jpg            # Isometric 3D machine hero visual
 │   │   ├── components/
-│   │   │   ├── common/             # MetricCard, RiskGauge, StatusBadge, Modal
-│   │   │   ├── forms/              # SensorInputForm with validation and quick presets
-│   │   │   └── layout/             # Sidebar, Topbar, Layout shell
+│   │   │   ├── common/
+│   │   │   │   ├── HealthResultPanel.jsx   # Animated prediction result & recommendations
+│   │   │   │   ├── HomeHeroIllustration.jsx# Interactive 3D parallax hero stage
+│   │   │   │   ├── Machine3DIllustration.jsx# Dashboard 3D machine status visual
+│   │   │   │   ├── StatCard.jsx            # Dashboard KPI summary card
+│   │   │   │   ├── StatusPill.jsx          # Good Condition / Needs Attention badges
+│   │   │   │   └── Step3DIllustration.jsx  # 3D isometric illustrations for How It Works
+│   │   │   ├── forms/
+│   │   │   │   └── MachineCheckForm.jsx    # 6-input health check form & sample presets
+│   │   │   └── layout/
+│   │   │       └── Navbar.jsx              # Responsive 3-section floating navigation bar
 │   │   ├── pages/
-│   │   │   ├── OverviewPage.jsx    # Session metrics, distribution chart & recent activity
-│   │   │   ├── PredictionPage.jsx  # Interactive prediction form, gauge & API integration
-│   │   │   ├── MachineMonitoringPage.jsx # Equipment variant cards (Types L, M, H)
-│   │   │   ├── PredictionHistoryPage.jsx  # Session table, search, filters & CSV export
-│   │   │   ├── ModelPerformancePage.jsx   # Held-out test metrics & confusion matrix
-│   │   │   └── AboutPage.jsx       # Architecture, dataset summary & limitations
+│   │   │   ├── HomePage.jsx                # Default landing page (Hero, How It Works, CTA)
+│   │   │   ├── DashboardPage.jsx           # Session metrics & recent checks log
+│   │   │   └── CheckHealthPage.jsx         # Health check workflow & error handling
 │   │   ├── services/
-│   │   │   └── api.js              # Centralized backend communication & error handling
+│   │   │   └── api.js                      # FastAPI health & /predict client
 │   │   ├── utils/
-│   │   │   ├── formatters.js       # Temperature, unit & percentage formatting
-│   │   │   └── storage.js          # Browser session history storage
-│   │   ├── App.jsx                 # Application root & view navigation state
-│   │   ├── main.jsx                # React DOM entrypoint
-│   │   └── index.css               # Tailwind CSS directives & scrollbar styling
-│   ├── .env.example                # Example environment configuration
-│   ├── package.json                # Frontend package dependencies & scripts
-│   ├── tailwind.config.js          # Tailwind styling configuration
-│   └── vite.config.js              # Vite bundler configuration
+│   │   │   ├── formatters.js               # Unit, date, percentage & tier formatters
+│   │   │   └── storage.js                  # Session-scoped check history storage
+│   │   ├── App.jsx                         # Root state & 3-page navigation controller
+│   │   ├── index.css                       # Tailwind setup & 3D/float keyframe animations
+│   │   └── main.jsx                        # React entrypoint
+│   ├── .env                                # Local API base URL configuration
+│   ├── index.html                          # Document title & Google Fonts (Plus Jakarta Sans, Inter)
+│   ├── package.json                        # Frontend dependencies & scripts
+│   ├── tailwind.config.js                  # Custom sage, tealcalm & mistblue design tokens
+│   └── vite.config.js                      # Vite configuration
 ├── models/
-│   ├── best_failure_model.pkl      # Baseline model comparison artifact
-│   └── final_extra_trees_threshold_045.pkl # Production Extra Trees pipeline (threshold 0.45)
-├── notebooks/                      # Exploratory notebooks
-├── reports/                        # Analysis artifacts & figures
-├── screenshots/                    # Application UI screenshots
-│   ├── failure-prediction.png
-│   ├── failure-risk-result.png
-│   ├── prediction-history.png
-│   └── model-performance.png
-├── src/
-│   ├── 01_data_understanding.py    # Initial dataset inspection
-│   ├── 02_eda.py                   # Exploratory data analysis & feature distributions
-│   ├── compare_models.py           # PyCaret model benchmark comparisons
-│   ├── compare_rf_et.py            # Random Forest vs Extra Trees head-to-head evaluation
-│   ├── evaluate_final_model.py     # Final test set evaluation script (N=2,000)
-│   ├── preprocessing.py            # Data cleaning, leakage removal & stratified split
-│   ├── test_model.py               # Standalone model test script
-│   ├── train_final_model.py        # Final model pipeline training script
-│   └── tune_threshold.py           # Validation threshold search (0.10 to 0.60)
-├── requirements.txt                # Python backend dependencies
-└── README.md                       # Project documentation
+│   ├── best_failure_model.pkl              # Baseline selected model artifact
+│   ├── final_extra_trees_threshold_045.pkl # Production Extra Trees pipeline (threshold 0.45)
+│   └── random_forest_model.pkl             # Random Forest comparison artifact
+├── reports/                                # EDA & distribution figures
+├── src/                                    # Data prep, model comparison, threshold tuning & eval scripts
+├── requirements.txt                        # Python environment dependencies
+└── README.md                               # Project documentation
 ```
 
-- **Author:** A.Manaswini 
-- **Project:** Industrial Equipment Failure Prediction System
+---
 
+## Scope & Limitations
+
+- **Decision Support Only:** Outputs are uncalibrated ensemble probability scores designed to assist maintenance prioritization, not replace physical inspection or automated safety interlocks.
+- **Manual / API Input Scope:** The system evaluates readings submitted via the UI or REST API and does not connect directly to live industrial PLC/OPC-UA telemetry streams.
+- **Author:** A. Manaswini
 
